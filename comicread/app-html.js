@@ -1,4 +1,7 @@
-const API = "api.php";
+const IS_LOCAL_SERVER = ["localhost", "127.0.0.1", "::1"].includes(
+  window.location.hostname,
+);
+const API = IS_LOCAL_SERVER ? "api.php" : "/api/comicread.php";
 
 function html(strings, ...values) {
   return strings.reduce(
