@@ -86,49 +86,7 @@ mulai_halaman("Genre", "genre.php");
     <?php flash($pesan); ?>
 <?php endif; ?>
 
-<div class="toolbar">
-    <div class="search-wrap">
-        <span>⌕</span>
-        <input id="tableSearch" class="form-control" placeholder="Cari genre...">
-    </div>
-    <span class="muted-small"><?= e($jumlahGenre) ?> genre terdaftar</span>
-</div>
 
-<div class="table-card">
-    <div class="table-responsive">
-        <table class="table align-middle searchable-table">
-            <thead>
-                <tr>
-                    <th>ID</th>
-                    <th>NAMA GENRE</th>
-                    <th>JUMLAH KOLEKSI</th>
-                    <th class="text-end">AKSI</th>
-                </tr>
-            </thead>
-            <tbody>
-                <?php if ($genres && mysqli_num_rows($genres) > 0): ?>
-                    <?php while ($genre = mysqli_fetch_assoc($genres)): ?>
-                        <tr>
-                            <td class="text-muted">#<?= e($genre["id"]) ?></td>
-                            <td class="fw-semibold"><?= e($genre["nama_genre"]) ?></td>
-                            <td><?= e($genre["jumlah_koleksi"]) ?> komik</td>
-                            <td class="text-end">
-                                <button
-                                    class="btn btn-sm btn-light edit-btn"
-                                    data-bs-toggle="modal"
-                                    data-bs-target="#editModal"
-                                    data-id="<?= e($genre["id"]) ?>"
-                                    data-nama="<?= e($genre["nama_genre"]) ?>"
-                                >
-                                    Edit
-                                </button>
-                                <form method="post" class="d-inline" onsubmit="return confirm('Hapus genre ini?')">
-                                    <input type="hidden" name="aksi" value="hapus">
-                                    <input type="hidden" name="id" value="<?= e($genre["id"]) ?>">
-                                    <button class="btn btn-sm btn-outline-danger">Hapus</button>
-                                </form>
-                            </td>
-                        </tr>
                     <?php endwhile; ?>
                 <?php else: ?>
                     <tr>
