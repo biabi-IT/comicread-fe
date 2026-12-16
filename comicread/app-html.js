@@ -406,7 +406,7 @@ async function renderCurrent() {
     c.querySelectorAll("[data-delete]").forEach(
       (b) =>
         (b.onclick = async () => {
-          if (confirm("Hapus genre ini?"))
+          if (confirm("Hapus genre ini beserta semua koleksi dan riwayat peminjaman terkait? Tindakan ini tidak dapat dibatalkan."))
             try {
               await api("delete_genre", { id: b.dataset.delete });
               await renderCurrent();
@@ -464,7 +464,7 @@ async function renderCurrent() {
     c.querySelectorAll("[data-delete]").forEach(
       (b) =>
         (b.onclick = async () => {
-          if (confirm("Hapus teman ini?"))
+          if (confirm("Hapus teman ini beserta riwayat peminjamannya? Tindakan ini tidak dapat dibatalkan."))
             try {
               await api("delete_friend", { id: b.dataset.delete });
               await renderCurrent();
@@ -548,7 +548,7 @@ async function renderCurrent() {
     c.querySelectorAll("[data-delete]").forEach(
       (b) =>
         (b.onclick = async () => {
-          if (confirm("Hapus koleksi ini?"))
+          if (confirm("Hapus koleksi ini beserta riwayat peminjamannya? Tindakan ini tidak dapat dibatalkan."))
             try {
               await api("delete_collection", { id: b.dataset.delete });
               await renderCurrent();

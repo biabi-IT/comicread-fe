@@ -211,19 +211,21 @@ if ($action === "save_genre") {
 }
 if ($action === "delete_genre") {
     $id = (int) ($requestData["id"] ?? 0);
-    $statement = mysqli_prepare(
-        $koneksi,
-        "DELETE FROM genres WHERE id=? AND NOT EXISTS(SELECT 1 FROM collections WHERE genre_id=?)",
-    );
-    mysqli_stmt_bind_param($statement, "ii", $id, $id);
-    if (!mysqli_stmt_execute($statement) || !mysqli_stmt_affected_rows($statement)) {
-        respondJson(
-            false,
-            "Genre masih digunakan koleksi atau tidak ditemukan.",
-            null,
-            422,
-        );
+    mysqli_begin_transaction($koneksi);
+    $statement = mysqli_prepare($koneksi, "DELETE l FROM loans l JOIN collections c ON c.id=l.collection_id WHERE c.genre_id=?");
+    mysqli_stmt_bind_param($statement, "i", $id);
+    $success = mysqli_stmt_execute($statement);
+    $statement = mysqli_prepare($koneksi, "DELETE FROM collections WHERE genre_id=?");
+    mysqli_stmt_bind_param($statement, "i", $id);
+    $success = $success && mysqli_stmt_execute($statement);
+    $statement = mysqli_prepare($koneksi, "DELETE FROM genres WHERE id=?");
+    mysqli_stmt_bind_param($statement, "i", $id);
+    $success = $success && mysqli_stmt_execute($statement);
+    if (!$success || !mysqli_stmt_affected_rows($statement)) {
+        mysqli_rollback($koneksi);
+        respondJson(false, $success ? "Genre tidak ditemukan." : "Genre gagal dihapus.", null, $success ? 404 : 500);
     }
+    mysqli_commit($koneksi);
     respondJson(true, "Genre dihapus.");
 }
 if ($action === "save_friend") {
@@ -250,19 +252,21 @@ if ($action === "save_friend") {
 }
 if ($action === "delete_friend") {
     $id = (int) ($requestData["id"] ?? 0);
-    $statement = mysqli_prepare(
-        $koneksi,
-        "DELETE FROM friends WHERE id=? AND NOT EXISTS(SELECT 1 FROM loans WHERE friend_id=?)",
-    );
-    mysqli_stmt_bind_param($statement, "ii", $id, $id);
-    if (!mysqli_stmt_execute($statement) || !mysqli_stmt_affected_rows($statement)) {
-        respondJson(
-            false,
-            "Teman memiliki riwayat pinjaman atau tidak ditemukan.",
-            null,
-            422,
-        );
+    mysqli_begin_transaction($koneksi);
+    $statement = mysqli_prepare($koneksi, "UPDATE collections c JOIN loans l ON l.collection_id=c.id SET c.status='Tersedia' WHERE l.friend_id=? AND l.status='Dipinjam'");
+    mysqli_stmt_bind_param($statement, "i", $id);
+    $success = mysqli_stmt_execute($statement);
+    $statement = mysqli_prepare($koneksi, "DELETE FROM loans WHERE friend_id=?");
+    mysqli_stmt_bind_param($statement, "i", $id);
+    $success = $success && mysqli_stmt_execute($statement);
+    $statement = mysqli_prepare($koneksi, "DELETE FROM friends WHERE id=?");
+    mysqli_stmt_bind_param($statement, "i", $id);
+    $success = $success && mysqli_stmt_execute($statement);
+    if (!$success || !mysqli_stmt_affected_rows($statement)) {
+        mysqli_rollback($koneksi);
+        respondJson(false, $success ? "Teman tidak ditemukan." : "Teman gagal dihapus.", null, $success ? 404 : 500);
     }
+    mysqli_commit($koneksi);
     respondJson(true, "Teman dihapus.");
 }
 if ($action === "save_collection") {
@@ -317,19 +321,18 @@ if ($action === "save_collection") {
 }
 if ($action === "delete_collection") {
     $id = (int) ($requestData["id"] ?? 0);
-    $statement = mysqli_prepare(
-        $koneksi,
-        "DELETE FROM collections WHERE id=? AND NOT EXISTS(SELECT 1 FROM loans WHERE collection_id=?)",
-    );
-    mysqli_stmt_bind_param($statement, "ii", $id, $id);
-    if (!mysqli_stmt_execute($statement) || !mysqli_stmt_affected_rows($statement)) {
-        respondJson(
-            false,
-            "Koleksi memiliki riwayat peminjaman atau tidak ditemukan.",
-            null,
-            422,
-        );
+    mysqli_begin_transaction($koneksi);
+    $statement = mysqli_prepare($koneksi, "DELETE FROM loans WHERE collection_id=?");
+    mysqli_stmt_bind_param($statement, "i", $id);
+    $success = mysqli_stmt_execute($statement);
+    $statement = mysqli_prepare($koneksi, "DELETE FROM collections WHERE id=?");
+    mysqli_stmt_bind_param($statement, "i", $id);
+    $success = $success && mysqli_stmt_execute($statement);
+    if (!$success || !mysqli_stmt_affected_rows($statement)) {
+        mysqli_rollback($koneksi);
+        respondJson(false, $success ? "Koleksi tidak ditemukan." : "Koleksi gagal dihapus.", null, $success ? 404 : 500);
     }
+    mysqli_commit($koneksi);
     respondJson(true, "Koleksi dihapus.");
 }
 if ($action === "borrow") {
