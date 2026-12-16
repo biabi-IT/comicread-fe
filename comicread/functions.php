@@ -12,6 +12,22 @@ function wajib_login()
         header("Location: index.php");
         exit();
     }
+
+    // Gunakan satu jalur aplikasi (HTML + API) agar seluruh halaman memakai
+    // filter kepemilikan data akun yang sama.
+    $halamanHtml = [
+        "dashboard.php" => "dashboard.html",
+        "genre.php" => "genre.html",
+        "koleksi.php" => "koleksi.html",
+        "teman.php" => "teman.html",
+        "peminjaman.php" => "peminjaman.html",
+        "laporan.php" => "laporan.html",
+    ];
+    $halamanSaatIni = basename($_SERVER["SCRIPT_NAME"] ?? "");
+    if (isset($halamanHtml[$halamanSaatIni])) {
+        header("Location: " . $halamanHtml[$halamanSaatIni]);
+        exit();
+    }
 }
 
 function mulai_halaman($judul, $aktif)

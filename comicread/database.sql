@@ -2,6 +2,8 @@
 -- Import file ini melalui phpMyAdmin > Import.
 -- Script dapat dijalankan ulang dan mempertahankan data dari skema lama.
 -- Email diindeks, tetapi tidak dibuat unik agar satu email boleh punya banyak akun.
+-- Pemetaan panduan: genres=genre, collections=koleksi, friends=teman,
+-- loans=pinjam_koleksi. user_id ditambahkan agar data tiap akun terpisah.
 
 SET NAMES utf8mb4;
 
@@ -25,32 +27,40 @@ CREATE TABLE IF NOT EXISTS users (
 
 CREATE TABLE IF NOT EXISTS genres (
     id INT UNSIGNED NOT NULL AUTO_INCREMENT,
-    nama_genre VARCHAR(100) NOT NULL,
+    user_id INT UNSIGNED NULL,
+    nama_genre VARCHAR(50) NOT NULL,
     PRIMARY KEY (id),
-    UNIQUE KEY uq_genres_nama (nama_genre)
+    KEY idx_genres_user (user_id),
+    UNIQUE KEY uq_genres_user_nama (user_id, nama_genre)
 ) ENGINE = InnoDB
   DEFAULT CHARACTER SET utf8mb4
-  COLLATE utf8mb4_unicode_ci;
+  COLLATE utf8mb4_unicode_ci
+  COMMENT = 'Genre (panduan: genre)';
 
 CREATE TABLE IF NOT EXISTS friends (
     id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+    user_id INT UNSIGNED NULL,
     nama VARCHAR(100) NOT NULL,
-    no_hp VARCHAR(30) NOT NULL,
-    PRIMARY KEY (id)
+    no_hp VARCHAR(20) NOT NULL,
+    PRIMARY KEY (id),
+    KEY idx_friends_user (user_id)
 ) ENGINE = InnoDB
   DEFAULT CHARACTER SET utf8mb4
-  COLLATE utf8mb4_unicode_ci;
+  COLLATE utf8mb4_unicode_ci
+  COMMENT = 'Teman (panduan: teman)';
 
 CREATE TABLE IF NOT EXISTS collections (
     id INT UNSIGNED NOT NULL AUTO_INCREMENT,
-    judul VARCHAR(180) NOT NULL,
-    penulis VARCHAR(120) NOT NULL,
-    volume INT UNSIGNED NOT NULL DEFAULT 1,
-    tahun SMALLINT UNSIGNED NOT NULL,
-    kondisi ENUM('Sangat Baik', 'Baik', 'Cukup', 'Rusak') NOT NULL DEFAULT 'Baik',
-    status ENUM('Tersedia', 'Dipinjam') NOT NULL DEFAULT 'Tersedia',
+    user_id INT UNSIGNED NULL,
+    judul VARCHAR(150) NOT NULL,
+    penulis VARCHAR(100) NOT NULL,
+    volume VARCHAR(20) NOT NULL DEFAULT '1',
+    tahun YEAR NOT NULL,
+    kondisi VARCHAR(30) NOT NULL DEFAULT 'Baik',
+    status VARCHAR(20) NOT NULL DEFAULT 'Tersedia',
     genre_id INT UNSIGNED NOT NULL,
     PRIMARY KEY (id),
+    KEY idx_collections_user (user_id),
     KEY idx_collections_genre (genre_id),
     CONSTRAINT fk_collections_genre
         FOREIGN KEY (genre_id)
@@ -59,17 +69,20 @@ CREATE TABLE IF NOT EXISTS collections (
         ON DELETE RESTRICT
 ) ENGINE = InnoDB
   DEFAULT CHARACTER SET utf8mb4
-  COLLATE utf8mb4_unicode_ci;
+  COLLATE utf8mb4_unicode_ci
+  COMMENT = 'Koleksi (panduan: koleksi)';
 
 CREATE TABLE IF NOT EXISTS loans (
     id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+    user_id INT UNSIGNED NULL,
     collection_id INT UNSIGNED NOT NULL,
     friend_id INT UNSIGNED NOT NULL,
     tanggal_pinjam DATE NOT NULL,
     tanggal_kembali DATE DEFAULT NULL,
-    status ENUM('Dipinjam', 'Dikembalikan') NOT NULL DEFAULT 'Dipinjam',
+    status VARCHAR(20) NOT NULL DEFAULT 'Dipinjam',
     dibuat_pada TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     PRIMARY KEY (id),
+    KEY idx_loans_user (user_id),
     KEY idx_loans_collection (collection_id),
     KEY idx_loans_friend (friend_id),
     KEY idx_loans_status (status),
@@ -86,7 +99,8 @@ CREATE TABLE IF NOT EXISTS loans (
         ON DELETE RESTRICT
 ) ENGINE = InnoDB
   DEFAULT CHARACTER SET utf8mb4
-  COLLATE utf8mb4_unicode_ci;
+  COLLATE utf8mb4_unicode_ci
+  COMMENT = 'Peminjaman koleksi (panduan: pinjam_koleksi)';
 
 -- Salin data dari tabel skema lama bila tabel tersebut tersedia.
 DROP PROCEDURE IF EXISTS migrate_comicread_legacy_tables;
@@ -214,16 +228,22 @@ DELIMITER ;
 CALL migrate_comicread_legacy_tables();
 DROP PROCEDURE migrate_comicread_legacy_tables;
 
--- Kosongkan data awal agar jumlah koleksi, genre, dan teman mulai dari nol.
--- Hapus transaksi lebih dulu karena transaksi terhubung ke koleksi dan teman.
-DELETE FROM loans;
-DELETE FROM collections;
-DELETE FROM friends;
-DELETE FROM genres;
-ALTER TABLE loans AUTO_INCREMENT = 1;
-ALTER TABLE collections AUTO_INCREMENT = 1;
-ALTER TABLE friends AUTO_INCREMENT = 1;
-ALTER TABLE genres AUTO_INCREMENT = 1;
+-- Samakan tipe data tabel yang sudah ada dengan panduan tanpa menghapus baris.
+ALTER TABLE genres
+    MODIFY nama_genre VARCHAR(50) NOT NULL;
+ALTER TABLE friends
+    MODIFY nama VARCHAR(100) NOT NULL,
+    MODIFY no_hp VARCHAR(20) NOT NULL;
+ALTER TABLE collections
+    MODIFY judul VARCHAR(150) NOT NULL,
+    MODIFY penulis VARCHAR(100) NOT NULL,
+    MODIFY volume VARCHAR(20) NOT NULL DEFAULT '1',
+    MODIFY tahun YEAR NOT NULL,
+    MODIFY kondisi VARCHAR(30) NOT NULL DEFAULT 'Baik',
+    MODIFY status VARCHAR(20) NOT NULL DEFAULT 'Tersedia';
+ALTER TABLE loans
+    MODIFY status VARCHAR(20) NOT NULL DEFAULT 'Dipinjam';
 
+-- Data tidak dikosongkan saat file ini dijalankan ulang.
 -- Pengguna dapat menambahkan genre, teman, dan koleksi melalui aplikasi.
 -- Buat akun melalui halaman Daftar agar password tersimpan sebagai hash.

@@ -375,7 +375,7 @@ async function renderCurrent() {
       .map(
         (genre, index) =>
           html`<tr>
-            <td>#${genre.id}</td>
+            <td>#${index + 1}</td>
             <td class="fw-semibold">${esc(genre.nama_genre)}</td>
             <td>${genre.jumlah_koleksi} komik</td>
             <td class="text-end">
@@ -433,7 +433,7 @@ async function renderCurrent() {
       .map(
         (friend, index) =>
           html`<tr>
-            <td>#${friend.id}</td>
+            <td>#${index + 1}</td>
             <td class="fw-semibold">${esc(friend.nama)}</td>
             <td>${esc(friend.no_hp)}</td>
             <td class="text-end">
