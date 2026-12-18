@@ -834,3 +834,5 @@ body { background: var(--paper); color: #111; font-size: 15px; }
 @media (prefers-reduced-motion: reduce) {
   .sidebar, .sidebar-backdrop { transition: none; }
 }
+
+.required-mark { color: #dc3545; font-weight: 700; }

@@ -59,11 +59,11 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
             <form method="post">
                 <div class="mb-3">
-                    <label class="form-label" for="nama">Nama</label>
+                    <label class="form-label" for="nama">Nama<span class="required-mark" aria-hidden="true"> *</span></label>
                     <input class="form-control" id="nama" name="nama" required>
                 </div>
                 <div class="mb-3">
-                    <label class="form-label" for="email">Email</label>
+                    <label class="form-label" for="email">Email<span class="required-mark" aria-hidden="true"> *</span></label>
                     <input
                         class="form-control"
                         id="email"
@@ -73,7 +73,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                     >
                 </div>
                 <div class="mb-3">
-                    <label class="form-label" for="password">Password</label>
+                    <label class="form-label" for="password">Password<span class="required-mark" aria-hidden="true"> *</span></label>
                     <input
                         class="form-control"
                         id="password"
@@ -84,7 +84,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                     >
                 </div>
                 <div class="mb-4">
-                    <label class="form-label" for="konfirmasi">Konfirmasi Password</label>
+                    <label class="form-label" for="konfirmasi">Konfirmasi Password<span class="required-mark" aria-hidden="true"> *</span></label>
                     <input
                         class="form-control"
                         id="konfirmasi"

@@ -53,11 +53,11 @@ $jumlahTeman = hitung("SELECT COUNT(*) FROM friends");
 
 $formTeman = <<<'HTML'
 <div class="mb-3">
-    <label class="form-label" for="nama-teman">Nama</label>
+    <label class="form-label" for="nama-teman">Nama<span class="required-mark" aria-hidden="true"> *</span></label>
     <input class="form-control" id="nama-teman" name="nama" required>
 </div>
 <div class="mb-3">
-    <label class="form-label" for="nomor-telepon">No HP</label>
+    <label class="form-label" for="nomor-telepon">No HP<span class="required-mark" aria-hidden="true"> *</span></label>
     <input class="form-control" id="nomor-telepon" name="no_hp" required>
 </div>
 HTML;
@@ -65,11 +65,11 @@ HTML;
 $formEditTeman = <<<'HTML'
 <input type="hidden" name="id" id="edit-id">
 <div class="mb-3">
-    <label class="form-label" for="edit-nama">Nama</label>
+    <label class="form-label" for="edit-nama">Nama<span class="required-mark" aria-hidden="true"> *</span></label>
     <input class="form-control" id="edit-nama" name="nama" required>
 </div>
 <div class="mb-3">
-    <label class="form-label" for="edit-no_hp">No HP</label>
+    <label class="form-label" for="edit-no_hp">No HP<span class="required-mark" aria-hidden="true"> *</span></label>
     <input class="form-control" id="edit-no_hp" name="no_hp" required>
 </div>
 HTML;

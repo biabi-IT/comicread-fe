@@ -64,11 +64,11 @@ function loginView() {
     ${location.search.includes("daftar=berhasil") ? '<div class="alert alert-warning">Akun berhasil dibuat. Silakan masuk.</div>' : ""}
     <form id="loginForm">
       <div class="mb-3">
-        <label class="form-label">Email</label>
+        <label class="form-label">Email<span class="required-mark" aria-hidden="true"> *</span></label>
         <input class="form-control" type="email" name="email" required />
       </div>
       <div class="mb-4">
-        <label class="form-label">Password</label>
+        <label class="form-label">Password<span class="required-mark" aria-hidden="true"> *</span></label>
         <input class="form-control" type="password" name="password" required />
       </div>
       <button class="btn btn-yellow w-100">Masuk</button>
@@ -98,15 +98,15 @@ function registerView() {
     <div id="notice"></div>
     <form id="registerForm">
       <div class="mb-3">
-        <label class="form-label">Nama</label>
+        <label class="form-label">Nama<span class="required-mark" aria-hidden="true"> *</span></label>
         <input class="form-control" name="nama" required />
       </div>
       <div class="mb-3">
-        <label class="form-label">Email</label>
+        <label class="form-label">Email<span class="required-mark" aria-hidden="true"> *</span></label>
         <input class="form-control" type="email" name="email" required />
       </div>
       <div class="mb-3">
-        <label class="form-label">Password (minimal 6 karakter)</label>
+        <label class="form-label">Password (minimal 6 karakter)<span class="required-mark" aria-hidden="true"> *</span></label>
         <input
           class="form-control"
           type="password"
@@ -116,7 +116,7 @@ function registerView() {
         />
       </div>
       <div class="mb-4">
-        <label class="form-label">Ulangi password</label>
+        <label class="form-label">Ulangi password<span class="required-mark" aria-hidden="true"> *</span></label>
         <input
           class="form-control"
           type="password"
@@ -565,21 +565,21 @@ async function renderCurrent() {
       <div class="table-card mb-3">
         <form id="borrowForm" class="p-3 row g-2 align-items-end">
           <div class="col-md-4">
-            <label class="form-label">Koleksi</label>
+            <label class="form-label">Koleksi<span class="required-mark" aria-hidden="true"> *</span></label>
             <select name="collection_id" class="form-select" required>
               <option value="">Pilih koleksi tersedia</option>
               ${d.collections.map((x) => html`<option value="${x.id}">${esc(x.judul)} — Vol. ${x.volume}</option>`).join("")}
             </select>
           </div>
           <div class="col-md-3">
-            <label class="form-label">Teman</label>
+            <label class="form-label">Teman<span class="required-mark" aria-hidden="true"> *</span></label>
             <select name="friend_id" class="form-select" required>
               <option value="">Pilih teman</option>
               ${d.friends.map((x) => html`<option value="${x.id}">${esc(x.nama)}</option>`).join("")}
             </select>
           </div>
           <div class="col-md-3">
-            <label class="form-label">Tanggal Pinjam</label>
+            <label class="form-label">Tanggal Pinjam<span class="required-mark" aria-hidden="true"> *</span></label>
             <input
               type="date"
               name="tanggal_pinjam"
@@ -694,7 +694,7 @@ async function renderCurrent() {
 }
 function genreModal(r) {
   const fields = html`<div class="mb-3">
-    <label class="form-label">Nama Genre</label>
+    <label class="form-label">Nama Genre<span class="required-mark" aria-hidden="true"> *</span></label>
     <input class="form-control" name="nama_genre" required />
   </div>`;
   openModal(
@@ -707,11 +707,11 @@ function genreModal(r) {
 }
 function friendModal(r) {
   const fields = html`<div class="mb-3">
-      <label class="form-label">Nama</label>
+      <label class="form-label">Nama<span class="required-mark" aria-hidden="true"> *</span></label>
       <input class="form-control" name="nama" required />
     </div>
     <div class="mb-3">
-      <label class="form-label">No HP</label>
+      <label class="form-label">No HP<span class="required-mark" aria-hidden="true"> *</span></label>
       <input class="form-control" name="no_hp" required />
     </div>`;
   openModal(
@@ -724,16 +724,16 @@ function friendModal(r) {
 }
 function collectionModal(r, opts) {
   const fields = html`<div class="mb-3">
-      <label class="form-label">Judul</label>
+      <label class="form-label">Judul<span class="required-mark" aria-hidden="true"> *</span></label>
       <input class="form-control" name="judul" required />
     </div>
     <div class="mb-3">
-      <label class="form-label">Penulis</label>
+      <label class="form-label">Penulis<span class="required-mark" aria-hidden="true"> *</span></label>
       <input class="form-control" name="penulis" required />
     </div>
     <div class="row">
       <div class="col">
-        <label class="form-label">Volume</label>
+        <label class="form-label">Volume<span class="required-mark" aria-hidden="true"> *</span></label>
         <input
           class="form-control mb-3"
           name="volume"
@@ -743,7 +743,7 @@ function collectionModal(r, opts) {
         />
       </div>
       <div class="col">
-        <label class="form-label">Tahun</label>
+        <label class="form-label">Tahun<span class="required-mark" aria-hidden="true"> *</span></label>
         <input
           class="form-control mb-3"
           name="tahun"
@@ -764,7 +764,7 @@ function collectionModal(r, opts) {
       </select>
     </div>
     <div class="mb-3">
-      <label class="form-label">Genre</label>
+      <label class="form-label">Genre<span class="required-mark" aria-hidden="true"> *</span></label>
       <select class="form-select" name="genre_id" required>
         ${opts}
       </select>

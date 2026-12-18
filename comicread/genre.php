@@ -56,7 +56,7 @@ $jumlahGenre = hitung("SELECT COUNT(*) FROM genres");
 
 $formTambah = <<<'HTML'
 <div class="mb-3">
-    <label class="form-label" for="nama-genre-baru">Nama Genre</label>
+    <label class="form-label" for="nama-genre-baru">Nama Genre<span class="required-mark" aria-hidden="true"> *</span></label>
     <input class="form-control" id="nama-genre-baru" name="nama_genre" required>
 </div>
 HTML;
@@ -64,7 +64,7 @@ HTML;
 $formEdit = <<<'HTML'
 <input type="hidden" name="id" id="edit-id">
 <div class="mb-3">
-    <label class="form-label" for="edit-nama">Nama Genre</label>
+    <label class="form-label" for="edit-nama">Nama Genre<span class="required-mark" aria-hidden="true"> *</span></label>
     <input class="form-control" id="edit-nama" name="nama_genre" required>
 </div>
 HTML;

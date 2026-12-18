@@ -153,19 +153,19 @@ ob_start();
 <?php
 $formPeminjaman = <<<'HTML'
 <div class="mb-3">
-    <label class="form-label" for="pilih-koleksi">Koleksi</label>
+    <label class="form-label" for="pilih-koleksi">Koleksi<span class="required-mark" aria-hidden="true"> *</span></label>
     <select class="form-select" id="pilih-koleksi" name="collection_id" required>
         __OPSI_KOLEKSI__
     </select>
 </div>
 <div class="mb-3">
-    <label class="form-label" for="pilih-teman">Teman</label>
+    <label class="form-label" for="pilih-teman">Teman<span class="required-mark" aria-hidden="true"> *</span></label>
     <select class="form-select" id="pilih-teman" name="friend_id" required>
         __OPSI_TEMAN__
     </select>
 </div>
 <div class="mb-3">
-    <label class="form-label" for="tanggal-pinjam">Tanggal Pinjam</label>
+    <label class="form-label" for="tanggal-pinjam">Tanggal Pinjam<span class="required-mark" aria-hidden="true"> *</span></label>
     <input
         class="form-control"
         id="tanggal-pinjam"

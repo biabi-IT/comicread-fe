@@ -8,16 +8,16 @@ function bidang_koleksi($genres, $prefix)
     ob_start();
     ?>
     <div class="mb-3">
-        <label class="form-label" for="<?= e($fieldId("judul")) ?>">Judul</label>
+        <label class="form-label" for="<?= e($fieldId("judul")) ?>">Judul<span class="required-mark" aria-hidden="true"> *</span></label>
         <input class="form-control" id="<?= e($fieldId("judul")) ?>" name="judul" required>
     </div>
     <div class="mb-3">
-        <label class="form-label" for="<?= e($fieldId("penulis")) ?>">Penulis</label>
+        <label class="form-label" for="<?= e($fieldId("penulis")) ?>">Penulis<span class="required-mark" aria-hidden="true"> *</span></label>
         <input class="form-control" id="<?= e($fieldId("penulis")) ?>" name="penulis" required>
     </div>
     <div class="row">
         <div class="col-md-4 mb-3">
-            <label class="form-label" for="<?= e($fieldId("volume")) ?>">Volume</label>
+            <label class="form-label" for="<?= e($fieldId("volume")) ?>">Volume<span class="required-mark" aria-hidden="true"> *</span></label>
             <input
                 class="form-control"
                 id="<?= e($fieldId("volume")) ?>"
@@ -29,7 +29,7 @@ function bidang_koleksi($genres, $prefix)
             >
         </div>
         <div class="col-md-4 mb-3">
-            <label class="form-label" for="<?= e($fieldId("tahun")) ?>">Tahun</label>
+            <label class="form-label" for="<?= e($fieldId("tahun")) ?>">Tahun<span class="required-mark" aria-hidden="true"> *</span></label>
             <input
                 class="form-control"
                 id="<?= e($fieldId("tahun")) ?>"
@@ -52,7 +52,7 @@ function bidang_koleksi($genres, $prefix)
         </div>
     </div>
     <div class="mb-3">
-        <label class="form-label" for="<?= e($fieldId("genre_id")) ?>">Genre</label>
+        <label class="form-label" for="<?= e($fieldId("genre_id")) ?>">Genre<span class="required-mark" aria-hidden="true"> *</span></label>
         <select class="form-select" id="<?= e($fieldId("genre_id")) ?>" name="genre_id" required>
             <option value="">Pilih genre</option>
             <?php foreach ($genres as $genre): ?>
