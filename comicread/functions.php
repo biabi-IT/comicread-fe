@@ -135,6 +135,7 @@ function modal_form($id, $title, $action, $fields, $submit = "Simpan")
                         ></button>
                     </div>
                     <div class="modal-body">
+                        <p class="required-note">Kolom bertanda <span class="required-mark" aria-hidden="true">*</span> wajib diisi.</p>
                         <input type="hidden" name="aksi" value="<?= e($action) ?>" />
                         <?= $fields ?>
                     </div>

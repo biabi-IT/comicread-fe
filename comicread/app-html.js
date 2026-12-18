@@ -63,6 +63,7 @@ function loginView() {
     <div id="notice"></div>
     ${location.search.includes("daftar=berhasil") ? '<div class="alert alert-warning">Akun berhasil dibuat. Silakan masuk.</div>' : ""}
     <form id="loginForm">
+      <p class="required-note">Kolom bertanda <span class="required-mark" aria-hidden="true">*</span> wajib diisi.</p>
       <div class="mb-3">
         <label class="form-label">Email<span class="required-mark" aria-hidden="true"> *</span></label>
         <input class="form-control" type="email" name="email" required />
@@ -97,6 +98,7 @@ function registerView() {
     <p class="text-muted mb-4">Daftarkan akun untuk mengelola koleksi.</p>
     <div id="notice"></div>
     <form id="registerForm">
+      <p class="required-note">Kolom bertanda <span class="required-mark" aria-hidden="true">*</span> wajib diisi.</p>
       <div class="mb-3">
         <label class="form-label">Nama<span class="required-mark" aria-hidden="true"> *</span></label>
         <input class="form-control" name="nama" required />
@@ -289,6 +291,7 @@ function openModal(title, fields, record, values, onSave) {
           ></button>
         </div>
         <div class="modal-body">
+          <p class="required-note">Kolom bertanda <span class="required-mark" aria-hidden="true">*</span> wajib diisi.</p>
           ${record?.id ? `<input type="hidden" name="id" value="${record.id}">` : ""}${fields}
         </div>
         <div class="modal-footer">
@@ -564,6 +567,7 @@ async function renderCurrent() {
     c.innerHTML = html`${header("CATAT BACAAN YANG DIBAGIKAN", "Peminjaman", "Pantau buku yang sedang dipinjam temanmu.")}
       <div class="table-card mb-3">
         <form id="borrowForm" class="p-3 row g-2 align-items-end">
+          <div class="col-12"><p class="required-note mb-1">Kolom bertanda <span class="required-mark" aria-hidden="true">*</span> wajib diisi.</p></div>
           <div class="col-md-4">
             <label class="form-label">Koleksi<span class="required-mark" aria-hidden="true"> *</span></label>
             <select name="collection_id" class="form-select" required>

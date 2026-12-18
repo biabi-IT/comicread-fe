@@ -62,6 +62,7 @@ mulai_halaman("Laporan", "laporan.php");
 </div>
 
 <form class="report-filters" method="get">
+    <p class="required-note">Semua filter bersifat opsional; kosongkan jika tidak ingin membatasi laporan.</p>
     <div><label class="form-label" for="filter-genre">Genre</label><select class="form-select" id="filter-genre" name="genre_id">
         <option value="0">Semua genre</option>
         <?php while ($genre = mysqli_fetch_assoc($genreQuery)): ?><option value="<?= e($genre["id"]) ?>" <?= $genreTerpilih === (int) $genre["id"] ? "selected" : "" ?>><?= e($genre["nama_genre"]) ?></option><?php endwhile; ?>

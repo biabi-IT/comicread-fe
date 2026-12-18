@@ -58,6 +58,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             <?php endif; ?>
 
             <form method="post">
+                <p class="required-note">Kolom bertanda <span class="required-mark" aria-hidden="true">*</span> wajib diisi.</p>
                 <div class="mb-3">
                     <label class="form-label" for="nama">Nama<span class="required-mark" aria-hidden="true"> *</span></label>
                     <input class="form-control" id="nama" name="nama" required>

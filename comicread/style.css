@@ -836,3 +836,4 @@ body { background: var(--paper); color: #111; font-size: 15px; }
 }
 
 .required-mark { color: #dc3545; font-weight: 700; }
+.required-note { margin: 0 0 16px; color: #777; font-size: 13px; }
